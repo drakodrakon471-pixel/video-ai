@@ -1,0 +1,7 @@
+{
+  "name": "Video Studio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [3000, 4096],
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg python3-venv && curl -fsSL https://opencode.ai/install | bash",
+  "postStartCommand": "bash -c 'export PATH=\"$HOME/.opencode/bin:$HOME/.local/bin:$PATH\"; [ -f /tmp/oc.pid ] && kill $(cat /tmp/oc.pid) 2>/dev/null || true; nohup env OPENCODE_SERVER_PASSWORD=123 opencode web --port 4096 --hostname 0.0.0.0 </dev/null >/tmp/oc.log 2>&1 & echo $! > /tmp/oc.pid'"
+}
